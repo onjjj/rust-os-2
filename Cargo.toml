@@ -1,0 +1,67 @@
+[package]
+name = "blog_os"
+version = "0.1.0"
+edition = "2024"
+default-run = "blog_os"
+
+[dependencies]
+crossbeam-queue = { version = "0.3", default-features = false, features = ["alloc"] }
+futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
+linked_list_allocator = "0.10.5"
+bootloader = { version = "0.9.23", features = ["map_physical_memory"] }
+pc-keyboard = "0.8"
+pic8259 = "0.11"
+spin = "0.9"
+uart_16550 = "0.6.0"
+x86_64 = "0.15.5"
+
+[[bin]]
+name = "blog_os"
+test = true
+bench = false
+
+[lib]
+bench = false
+doctest = false
+
+[[test]]
+name = "should_panic"
+harness = false
+
+[package.metadata.bootimage]
+run-args = ["-accel", "tcg", "-display", "cocoa,zoom-to-fit=on"]
+test-args = ["-device", "isa-debug-exit,iobase=0xf4,iosize=0x04", "-serial", "stdio", "-display", "none"]
+test-success-exit-code = 33
+test-timeout = 60
+
+[[test]]
+name = "stack_overflow"
+harness = false
+
+[[test]]
+name = "page_fault_unmapped"
+harness = false
+
+[[bin]]
+name = "page_fault_unmapped"
+path = "demos/page_fault_unmapped.rs"
+test = false
+bench = false
+
+[[test]]
+name = "page_fault_protection"
+harness = false
+
+[[bin]]
+name = "page_fault_protection"
+path = "demos/page_fault_protection.rs"
+test = false
+bench = false
+
+[[test]]
+name = "paging"
+harness = false
+
+[[test]]
+name = "shell_ui"
+harness = false
